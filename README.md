@@ -2,11 +2,13 @@
 
 ## Executive dashboard
 
+[Open the live Letflix dashboard](https://harsh15-prog.github.io/letflix-customer-churn-analytics/executive/).
+
 Open `dist/executive/index.html` in a browser. The executive version uses TypeScript and Apache ECharts. The data and compiled charts are bundled locally. Use `npm ci` and `npm run build:executive` to rebuild from the fixed dataset. The earlier dashboard is available at `dist/index.html`.
 
 The executive dashboard uses the existing 95,726 simulated account-month rows. Its device field is a seeded simulation, and the original Mobile tier is labeled Standard with Ads. MRR uses illustrative USD tier prices of $6.99, $14.99 and $20.99. Regions are the source's North, South, East, and West groupings. The dashboard explains how period denominators and selected churn types affect the cards and cohort heatmap.
 
-Letflix is a fictional video streaming service for Project 2. The dataset is fully simulated and models common streaming subscription, viewing and billing behavior. Implementation begins after Project 1's public release is verified.
+Letflix is a fictional video streaming service for Project 2. The dataset is fully simulated and models common streaming subscription, viewing and billing behavior.
 
 ## Business problem
 
