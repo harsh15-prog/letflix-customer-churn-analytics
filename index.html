@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore simulated Letflix customer churn, signup cohorts, and factors associated with subscription loss.">
+  <meta name="theme-color" content="#101019">
+  <title>Letflix · Customer Churn</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data/dashboard-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Letflix analytics home">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>Letflix<small>Retention analytics</small></span>
+      </a>
+      <nav class="nav" aria-label="Analytics views">
+        <a href="#overview" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+        <a href="#cohorts" data-view="cohorts"><span aria-hidden="true">▤</span> Retention cohorts</a>
+        <a href="#signals" data-view="signals"><span aria-hidden="true">≋</span> Churn signals</a>
+        <a href="#methodology" data-view="methodology"><span aria-hidden="true">◇</span> Methodology</a>
+      </nav>
+      <div class="dataset-note"><strong>Simulated dataset</strong><span id="coverage"></span></div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="page-head">
+        <div>
+          <h1 id="page-title">Customer churn</h1>
+          <p id="page-description">Track paid subscriber loss and the recurring revenue it represents.</p>
+        </div>
+        <button class="button" id="export" type="button"><span aria-hidden="true">↧</span> Export summary</button>
+      </header>
+      <div class="toolbar" aria-label="Dashboard filters" id="toolbar">
+        <label class="field">Reporting month<span><select id="month"></select></span></label>
+        <label class="field">Plan<span><select id="plan"><option value="">All plans</option></select></span></label>
+        <label class="field">Region<span><select id="region"><option value="">All regions</option></select></span></label>
+        <button id="reset" class="text-button" type="button" hidden>Reset filters</button>
+      </div>
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+
+      <section id="overview" class="view" aria-label="Churn overview">
+        <div class="metrics" id="metrics"></div>
+        <div class="overview-grid">
+          <article class="panel trend-panel">
+            <div class="panel-head"><div><h2>Churn trend</h2><p>Opening paid accounts lost by month</p></div><div class="legend"><i></i> Churn rate</div></div>
+            <div class="chart-area">
+              <canvas id="trend" tabindex="0" aria-label="12-month churn trend. Use left and right arrow keys to inspect months."></canvas>
+              <div id="chart-tooltip" class="tooltip" role="status" hidden></div>
+            </div>
+            <details class="chart-data"><summary>View monthly figures</summary><div id="trend-table" class="table-scroll"></div></details>
+          </article>
+          <article class="panel breakdown-panel">
+            <div class="panel-head"><div><h2>Churn breakdown</h2><p>Voluntary and payment-related exits</p></div></div>
+            <div id="donut" class="donut" role="img" aria-label="Churn breakdown"><div><strong id="donut-count">—</strong><span>accounts lost</span></div></div>
+            <div id="reason-legend" class="reason-legend"></div>
+          </article>
+        </div>
+        <div class="overview-grid lower-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Churn by plan</h2><p>Rate among paid accounts at the start of the month</p></div></div>
+            <div id="plan-table" class="table-scroll"></div>
+          </article>
+          <article class="panel finding">
+            <div class="panel-head"><div><h2>Viewing before churn</h2><p>Prior-month engagement</p></div></div>
+            <div id="overview-finding"></div>
+            <a class="inline-link" href="#signals">Explore churn signals</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="cohorts" class="view" aria-label="Retention cohorts" hidden>
+        <article class="panel cohort-panel">
+          <div class="panel-head"><div><h2>Paid retention by signup month</h2><p>Share of each cohort with a paid subscription at month-end</p></div><label class="field compact-field">Show<span><select id="cohort-window"><option value="12">12 cohorts</option><option value="6">6 cohorts</option><option value="24">24 cohorts</option></select></span></label></div>
+          <div id="cohort-table" class="table-scroll"></div>
+          <p class="panel-note">M0 is the paid signup month. Dashes mark periods after the selected reporting month. Reactivations can raise retention in later months.</p>
+        </article>
+      </section>
+
+      <section id="signals" class="view" aria-label="Churn signals" hidden>
+        <div class="overview-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Churn by segment</h2><p>Compare each group with the same opening-account denominator.</p></div></div>
+            <label class="field signal-field">Group by<span><select id="signal"><option value="watch">Watch time</option><option value="payments">Failed payments</option><option value="playback">Playback errors</option><option value="support">Support contacts</option><option value="tenure">Customer tenure</option></select></span></label>
+            <div id="signal-bars" class="signal-bars"></div>
+            <div id="signal-table" class="table-scroll"></div>
+            <p class="panel-note">Activity comes from the prior month. Tenure is measured at the start of the selected month.</p>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h2>Recorded reasons</h2><p>Reasons logged when the account left</p></div></div>
+            <div id="recorded-reasons" class="table-scroll"></div>
+            <p class="panel-note">These reasons describe outcomes. They are unavailable before churn.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="methodology" class="view" aria-label="Data and methodology" hidden>
+        <div class="overview-grid">
+          <article class="panel prose">
+            <h2>How churn is measured</h2>
+            <dl>
+              <dt>Account churn rate</dt><dd>Opening paid accounts whose subscription ends in the selected month, divided by all opening paid accounts. A billing account can have multiple viewer profiles.</dd>
+              <dt>Voluntary and involuntary exits</dt><dd>Voluntary exits occur when the cancellation takes effect. Involuntary exits occur when a failed renewal reaches the end of its payment grace period.</dd>
+              <dt>Lost recurring revenue</dt><dd>Sum of monthly plan fees for churned accounts in the selected month, in INR.</dd>
+              <dt>Cohort retention</dt><dd>Accounts still paid or reactivated at month-end divided by accounts that first subscribed in the cohort month.</dd>
+            </dl>
+          </article>
+          <article class="panel prose">
+            <h2>About the dataset</h2>
+            <p id="source-summary"></p>
+            <p>Viewing, support and payment features are generated for a fictional streaming service. The simulator intentionally makes churn partly dependent on prior behavior. The associations illustrate the analysis and are specific to these assumptions.</p>
+            <a class="button download" href="data/letflix-account-month.csv.gz" download><span aria-hidden="true">↧</span> Download account-month data</a>
+            <p class="panel-note">Compressed CSV with one row per billing account per month.</p>
+          </article>
+        </div>
+      </section>
+      <noscript><p>This dashboard needs JavaScript to apply filters and draw charts.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
