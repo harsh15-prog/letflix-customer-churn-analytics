@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build:executive": "python build_executive.py && esbuild executive/app.ts --bundle --minify --legal-comments=linked --outfile=dist/executive/executive.js",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test executive/metrics.test.ts"
+  },
+  "dependencies": {
+    "echarts": "6.0.0",
+    "esbuild": "0.25.12"
+  }
+}

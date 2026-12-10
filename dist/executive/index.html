@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Executive dashboard for simulated Letflix subscription churn and retention.">
+  <title>Letflix | Executive Churn Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="executive.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#dashboard">Skip to dashboard</a>
+  <header class="top">
+    <div class="top-inner">
+      <a href="index.html" class="brand" aria-label="Letflix executive dashboard">
+        <span class="play" aria-hidden="true"></span> Letflix <span class="brand-label">Analytics</span>
+      </a>
+      <div class="top-actions"><a href="../index.html">Portfolio overview</a><a class="button secondary" href="../data/letflix-account-month.csv.gz" download>Download source data</a></div>
+    </div>
+  </header>
+  <main id="dashboard" tabindex="-1">
+    <section class="intro">
+      <div><p class="eyebrow">SUBSCRIBER RETENTION</p><h1>Customer churn dashboard</h1><p class="description">Track paid account losses, revenue at risk, and engagement before churn.</p></div>
+      <div class="snapshot"><span>Simulated data</span><strong>Jan 2024 – Dec 2025</strong></div>
+    </section>
+    <form class="slicers" aria-label="Dashboard filters">
+      <div class="filter-title"><strong>Filters</strong><button id="reset" type="button" class="text-button">Reset</button></div>
+      <div class="selects">
+        <label>Year <select id="year"></select></label>
+        <label>Quarter <select id="quarter"></select></label>
+        <label>Month <select id="month"></select></label>
+        <label>Subscription tier <select id="tier"></select></label>
+        <label>Tenure bucket <select id="tenure"></select></label>
+        <label>Region <select id="region"></select></label>
+        <label>Primary device <select id="device"></select></label>
+        <label>Churn type <select id="cause"></select></label>
+      </div>
+    </form>
+    <div class="period-heading"><h2 id="period">December 2025</h2><span id="comparison"></span></div>
+    <p id="screen-status" class="sr" aria-live="polite"></p>
+    <section id="kpis" class="kpis" aria-label="Executive metrics"></section>
+    <p id="cause-note" class="scope-note" hidden>Churn type filters losses. Tenure and watch hours describe the full active-account group for the other filters.</p>
+    <div class="chart-grid">
+      <section class="panel">
+        <header><div><h2>Churn rate over time</h2><p>Monthly loss among opening paid subscribers</p></div><span class="tag">RATE</span></header>
+        <div id="line" class="chart" role="img" aria-label="Monthly customer churn line chart"></div>
+        <details><summary>View trend data</summary><div id="line-table" class="table-wrap"></div></details>
+      </section>
+      <section class="panel">
+        <header><div><h2>Churn by tier and type</h2><p>Voluntary and involuntary subscriber losses</p></div><span class="tag">ACCOUNTS</span></header>
+        <div id="bar" class="chart" role="img" aria-label="Stacked losses by tier and churn type"></div>
+        <details><summary>View tier data</summary><div id="bar-table" class="table-wrap"></div></details>
+      </section>
+      <section class="panel engagement-panel">
+        <header><div><h2>Engagement vs. churn</h2><p>Prior-month hours watched and subsequent churn rate</p></div><span class="tag">SIGNALS</span></header>
+        <div id="scatter" class="chart" role="img" aria-label="Scatter plot of average prior watch time and subsequent churn"></div>
+        <details><summary>View engagement data</summary><div id="scatter-table" class="table-wrap"></div></details>
+      </section>
+      <section class="panel cohort-panel">
+        <header><div><h2 id="cohort-title">Cohort retention</h2><p id="cohort-caption">Paid accounts at each month since signup</p></div><span class="tag">COHORTS</span></header>
+        <div class="table-wrap" id="cohorts"></div>
+        <div class="scale" aria-label="Color scale 0 to 100 percent"><span>0%</span><i></i><span>100%</span></div>
+      </section>
+    </div>
+    <section class="method">
+      <details>
+        <summary>Definitions and dataset assumptions</summary>
+        <p>Churn rate uses accounts paid at the start of the selected period and their first exit in that period. Quarter and year cards use those entire periods. A month selection provides up to 12 months of trend context and eight signup cohorts through the selected month.</p>
+        <p>MRR churn sums the monthly tier fee for each qualifying exit. Net additions are sign-ups minus churn events. Tenure is the average paid month-end count observed since January 2024 among subscribers paid at the selected period end. Watch hours are averaged per active account-month, including zero-hour accounts.</p>
+        <p>Tier, region, device and tenure constrain monthly snapshots. Selecting a churn type retains the opening denominator and changes which exits count. The cohort heatmap then measures the share that has never had the selected exit by month-end. The engagement chart is descriptive and groups prior viewing into under 2, 2–9.9, 10–24.9, and 25+ hours.</p>
+        <p>The source is the existing fictional Letflix dataset. The original Mobile plan maps to Standard with Ads. Primary devices are simulated assignments. USD prices are illustrative at $6.99, $14.99 and $20.99, with no currency conversion.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
