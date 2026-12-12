@@ -1,5 +1,21 @@
 # Letflix Customer Churn & Retention Analytics
 
+<!-- project-brief:start -->
+
+> **Problem I faced** — I wanted to see which subscribers leave and where retention drops off.
+
+**How I figured it out** — I modeled fictional subscription histories and broke churn down by plan, engagement, and cohort.
+
+**What I built** — An executive dashboard with animated filters, churn KPIs, and a retention heatmap.
+
+**Workflow** — Generate account-month data → compute metrics → build the static dashboard → explore with filters.
+
+**Tech used** — Python, TypeScript, Apache ECharts, GitHub Pages
+
+[Open live demo](https://harsh15-prog.github.io/letflix-customer-churn-analytics/executive/)
+
+<!-- project-brief:end -->
+
 ## Executive dashboard
 
 [Open the live Letflix dashboard](https://harsh15-prog.github.io/letflix-customer-churn-analytics/executive/).
